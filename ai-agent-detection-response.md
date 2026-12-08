@@ -45,11 +45,17 @@ sources:
 
 傳統自動化通常由事先指定的規則決定路徑；代理人可能根據任務和取得的內容，動態決定下一步。兩者不是完全對立：代理人仍受程式與工具限制，只是路徑未必能由人預先逐步列出。
 
-<div class="figure chain" role="group" aria-label="代理人從請求到後果的行動鏈">
+<div class="figure chain" role="group" aria-label="續約任務的行動鏈與安全檢查">
 <div class="figure-kicker">圖表 02 · 依原報告第 4 頁情境整理</div>
-<h3>同一項任務，跨過多個安全邊界</h3>
-<div class="chain-grid"><div><b>01　提出請求</b><span>客戶經理要求準備續約資料</span></div><div><b>02　讀取合約</b><span>代理人開啟筆電上的文件</span></div><div><b>03　查詢資料</b><span>存取 CRM 與定價工具</span></div><div><b>04　產出與分享</b><span>彙整並分享草稿</span></div></div>
-<p class="figure-source">每一步都要能連回任務、發起人、代理人身分、工具、資料及目的地。依<a href="https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR-Crowdstrike-e-Brief-final-30nov2026.pdf#page=4">原報告第 4 頁</a>改繪。</p>
+<h3>從一個請求，追到資料流向</h3>
+<p class="figure-intro">同一項任務經過多個系統，每一步都有不同的檢查重點。</p>
+<ol class="risk-flow">
+<li><div><b>提出請求</b><span>客戶經理委託代理人準備續約資料</span></div><p><strong>檢查：</strong>誰發起？哪個代理人接手？</p></li>
+<li><div><b>讀取合約</b><span>代理人開啟筆電上的文件</span></div><p><strong>風險：</strong>文件中的指令可能誘導代理人偏離任務。</p></li>
+<li><div><b>查詢資料</b><span>代理人存取 CRM 與定價工具</span></div><p><strong>控制：</strong>限制權限，確認只讀取這次任務所需的資料。</p></li>
+<li><div><b>產出與分享</b><span>代理人彙整並分享草稿</span></div><p><strong>檢查：</strong>分享對象和目的地是否在核准範圍？</p></li>
+</ol>
+<p class="figure-source">任務情境依<a href="https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR-Crowdstrike-e-Brief-final-30nov2026.pdf#page=4">原報告第 4 頁</a>整理；檢查與控制為本文依情境歸納，並非已發生的事件。</p>
 </div>
 
 值得查的是各步驟之間的關係：這個查詢是不是為了這項任務？代理人查到的是否仍屬於同一名客戶？結果送給誰？如果只看最終草稿，可能看不見中間曾經讀到其他客戶資料；如果只看一筆 CRM 存取紀錄，也未必能知道它來自哪次代理人任務。
@@ -114,6 +120,22 @@ sources:
 ## 從小範圍開始，先測能不能收回控制權
 
 原報告建議企業在未來六到十二個月盤點代理人、工具與影子 AI，強化治理、依風險分級、採取最小權限與限時授權，並監控代理人。以下是本文依其原則整理的起步方式：先選擇業務價值明確、資料範圍有限的工作流程：
+
+<div class="figure pilot" role="group" aria-label="代理人試點與撤權演練的六個步驟">
+<div class="figure-kicker">實務流程 · 本文依報告原則整理</div>
+<h3>代理人試點：從一個任務開始</h3>
+<p class="figure-intro">先縮小範圍，再驗證出問題時能否收回控制權。</p>
+<ol class="pilot-flow">
+<li><b>選定任務</b><span>價值明確、資料範圍有限</span></li>
+<li><b>畫出路徑</b><span>列出身分、工具、資料與目的地</span></li>
+<li><b>設定權限</b><span>最小權限、限時授權與必要核准</span></li>
+<li><b>確認紀錄</b><span>核對各系統能否串回同一次任務</span></li>
+<li><b>演練中止與撤權</b><span>模擬越界，測試阻擋、撤權與通知</span></li>
+<li><b>檢視結果</b><span>衡量時間、人工負擔與誤報漏報</span></li>
+</ol>
+<p class="flow-warning"><strong>停止代理人之後：</strong>繼續確認下游工作、有效憑證與資料副本；已送出的請求不一定會自動停止。</p>
+<p class="figure-source">依<a href="https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR-Crowdstrike-e-Brief-final-30nov2026.pdf#page=7">原報告第 7 頁</a>的優先事項及本文實務步驟整理。</p>
+</div>
 
 1. **畫出路徑**：列出使用者、代理人、模型、工具、資料來源、輸出目的地與執行位置。
 2. **設定邊界**：為每個工具與資料來源指定最小權限、期限及禁止的動作；高影響行為安排人工核准。
